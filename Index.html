@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalog-Z Photo Gallery</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Universal Resets */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f6f7;
+    color: #666;
+}
+
+/* Header & Navigation */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #009999;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #666;
+    margin-left: 25px;
+    font-weight: 600;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: #009999;
+}
+
+/* Hero Section with Search */
+.hero-banner {
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://picsum.photos/id/1025/1600/600') no-repeat center center/cover;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.search-container {
+    display: flex;
+    width: 100%;
+    max-width: 600px;
+    background: #fff;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.search-container input {
+    flex: 1;
+    padding: 15px 20px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+}
+
+.search-container button {
+    background-color: #009999;
+    border: none;
+    color: white;
+    padding: 0 25px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: background 0.3s;
+}
+
+.search-container button:hover {
+    background-color: #007777;
+}
+
+/* Gallery Section */
+.gallery-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.gallery-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.gallery-header h2 {
+    color: #009999;
+}
+
+/* Flexbox Grid Structure */
+.grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    flex: 1 1 calc(33.333% - 25px); /* Three columns layout */
+    min-width: 300px;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+.card-img {
+    position: relative;
+    cursor: pointer;
+    height: 220px;
+    overflow: hidden;
+}
+
+.card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+}
+
+.hover-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 153, 153, 0.7);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.card-img:hover .hover-overlay {
+    opacity: 1;
+}
+
+.card-img:hover img {
+    transform: scale(1.05);
+}
+
+.card-meta {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    font-size: 14px;
+    color: #888;
+    border-top: 1px solid #eee;
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 40px;
+}
+
+.page-btn {
+    text-decoration: none;
+    color: #009999;
+    padding: 10px 18px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.page-btn.active, .page-btn:hover:not(.disabled) {
+    background-color: #009999;
+    color: white;
+    border-color: #009999;
+}
+
+.page-btn.disabled {
+    color: #ccc;
+    cursor: not-allowed;
+}
+
+/* Footer styling */
+footer {
+    background-color: #1f2d3d;
+    color: #99a9bf;
+    padding: 40px 50px 20px;
+    margin-top: 60px;
+}
+
+.footer-cols {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.footer-about {
+    flex: 2;
+    min-width: 300px;
+}
+
+.footer-about h3, .footer-links h3 {
+    color: white;
+    margin-bottom: 15px;
+}
+
+.footer-links {
+    flex: 1;
+    min-width: 150px;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links ul li {
+    margin-bottom: 8px;
+}
+
+.footer-links ul li a {
+    color: #99a9bf;
+    text-decoration: none;
+}
+
+.footer-links ul li a:hover {
+    color: white;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #33475f;
+    margin: 30px 0 20px;
+}
+
+.copyright {
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Mobile Responsive adjustment */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .grid {
+        flex-direction: column;
+    }
+    .footer-cols {
+        flex-direction: column;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-icon">🎬</span> Catalog-Z
+        </div>
+        <nav class="nav-links">
+            <a href="#" class="active">Photos</a>
+            <a href="#">Videos</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero-banner">
+        <div class="search-container">
+            <input type="text" placeholder="Search photos, videos...">
+            <button type="submit">🔍</button>
+        </div>
+    </section>
+
+    <main class="gallery-container">
+        <div class="gallery-header">
+            <h2>Our Latest Photos</h2>
+            <div class="pagination-info">Page 1 of 14</div>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <div class="card-img">
+                    <img src="https://picsum.photos/id/1015/600/400" alt="Cliffs">
+                    <div class="hover-overlay">View Details</div>
+                </div>
+                <div class="card-meta">
+                    <span class="date">18 Oct 2026</span>
+                    <span class="views">9,900 views</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img">
+                    <img src="https://picsum.photos/id/1016/600/400" alt="Mountain">
+                    <div class="hover-overlay">View Details</div>
+                </div>
+                <div class="card-meta">
+                    <span class="date">16 Oct 2026</span>
+                    <span class="views">12,400 views</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img">
+                    <img src="https://picsum.photos/id/16/600/400" alt="Sea">
+                    <div class="hover-overlay">View Details</div>
+                </div>
+                <div class="card-meta">
+                    <span class="date">12 Oct 2026</span>
+                    <span class="views">21,100 views</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img">
+                    <img src="https://picsum.photos/id/1035/600/400" alt="Road">
+                    <div class="hover-overlay">View Details</div>
+                </div>
+                <div class="card-meta">
+                    <span class="date">10 Oct 2026</span>
+                    <span class="views">16,000 views</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img">
+                    <img src="https://picsum.photos/id/1043/600/400" alt="Building">
+                    <div class="hover-overlay">View Details</div>
+                </div>
+                <div class="card-meta">
+                    <span class="date">08 Oct 2026</span>
+                    <span class="views">8,200 views</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img">
+                    <img src="https://picsum.photos/id/1050/600/400" alt="Forest">
+                    <div class="hover-overlay">View Details</div>
+                </div>
+                <div class="card-meta">
+                    <span class="date">05 Oct 2026</span>
+                    <span class="views">11,400 views</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="pagination">
+            <a href="#" class="page-btn disabled">Previous</a>
+            <a href="#" class="page-btn active">1</a>
+            <a href="#" class="page-btn">2</a>
+            <a href="#" class="page-btn">3</a>
+            <a href="#" class="page-btn">4</a>
+            <a href="#" class="page-btn">Next</a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-cols">
+            <div class="footer-about">
+                <h3>About Catalog-Z</h3>
+                <p>Catalog-Z is a free Bootstrap 5 Alpha 2 HTML template for photo and video websites. You can feel free to use it.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Our Links</h3>
+                <ul>
+                    <li><a href="#">Advertise</a></li>
+                    <li><a href="#">Support</a></li>
+                    <li><a href="#">Our Company</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <hr>
+        <p class="copyright">Copyright © 2026 Catalog-Z Company. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
